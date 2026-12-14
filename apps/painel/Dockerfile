@@ -3,7 +3,7 @@
 # Contexto = raiz do monorepo: docker build -f apps/painel/Dockerfile -t bairrin-painel .
 
 # ---- 1. Build do painel ----
-FROM node:22.23.3-trixie-slim@sha256:154ba2f4d6fec323d28e4f4bb86bba4677f1223391a1979cf521304e03a98dfa AS construcao
+FROM node:26.15.0-trixie-slim@sha256:d1bc497dd8ceb2b022365a924f667bca16d1cfe64079911ede70f426a8346818 AS construcao
 
 # pnpm na versão do campo `packageManager` do package.json da raiz, via corepack.
 ENV CI=true \
