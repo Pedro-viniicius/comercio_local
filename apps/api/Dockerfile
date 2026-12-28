@@ -7,7 +7,7 @@
 # a CA do Supabase. Nenhuma variável de ambiente com valor real: os segredos chegam pelo Fly.
 
 # ---- 1. Build ----
-FROM node:22.23.3-trixie-slim@sha256:154ba2f4d6fec323d28e4f4bb86bba4677f1223391a1979cf521304e03a98dfa AS construcao
+FROM node:26.15.1-trixie-slim@sha256:a74d637856659a6f5bb7e8e815a0c9c0be1901711ae0d0279c1e8a53e8d0c27e AS construcao
 
 # pnpm na versão do campo `packageManager` do package.json da raiz, via corepack.
 # CHECKPOINT_DISABLE: o Prisma não consulta o servidor de versões no build.
@@ -58,7 +58,7 @@ RUN pnpm --filter api deploy --prod --ignore-scripts /saida \
     && ls node_modules/.pnpm/@prisma+engines@*/node_modules/@prisma/engines/schema-engine-debian-openssl-3.0.x
 
 # ---- 2. Execução ----
-FROM node:22.23.3-trixie-slim@sha256:154ba2f4d6fec323d28e4f4bb86bba4677f1223391a1979cf521304e03a98dfa
+FROM node:26.15.1-trixie-slim@sha256:a74d637856659a6f5bb7e8e815a0c9c0be1901711ae0d0279c1e8a53e8d0c27e
 
 ENV NODE_ENV=production \
     CHECKPOINT_DISABLE=1
